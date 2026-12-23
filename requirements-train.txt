@@ -1,0 +1,8 @@
+# Entrainement (Colab ou Kaggle conseille pour DistilBERT)
+-r requirements.txt
+matplotlib
+tensorflow
+torch
+transformers
+datasets
+accelerate

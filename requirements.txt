@@ -1,0 +1,5 @@
+# Socle commun (application + preparation des donnees)
+pandas
+scikit-learn
+streamlit
+pytest

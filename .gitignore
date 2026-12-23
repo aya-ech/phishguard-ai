@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.pytest_cache/
+# Donnees et modeles : trop lourds pour Git, a partager par Drive
+data/raw/**
+data/processed/**
+models/**
+!**/.gitkeep
+!data/**/
+!models/**/
