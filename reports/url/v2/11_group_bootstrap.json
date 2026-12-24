@@ -1,0 +1,39 @@
+{
+  "experiment": "url_generalization_v2",
+  "selection_sha256": "d8fdecbbcd3d59dd61cbb96cf04dcc666f8e15e26336d3450cdf3096b5ac8f67",
+  "threshold": 0.53,
+  "selected_model": "ann2_seed42.keras",
+  "validation": {
+    "rows": 41418,
+    "groups": 32403,
+    "replicates": 500,
+    "seed": 42,
+    "intervals": {
+      "macro_f1": {
+        "lower_95": 0.9953385820973898,
+        "upper_95": 0.9967793404633359
+      },
+      "balanced_accuracy": {
+        "lower_95": 0.9955799402798863,
+        "upper_95": 0.9970087492257542
+      }
+    }
+  },
+  "internal_test": {
+    "rows": 41417,
+    "groups": 32397,
+    "replicates": 500,
+    "seed": 42,
+    "intervals": {
+      "macro_f1": {
+        "lower_95": 0.9935438932394813,
+        "upper_95": 0.996979651522646
+      },
+      "balanced_accuracy": {
+        "lower_95": 0.9935884627404517,
+        "upper_95": 0.9972550513909595
+      }
+    }
+  },
+  "holdout_labels_read": false
+}

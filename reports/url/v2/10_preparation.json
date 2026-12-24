@@ -1,0 +1,211 @@
+{
+  "experiment": "url_generalization_v2",
+  "seed": 42,
+  "target_shares": {
+    "train": 0.7,
+    "val": 0.15,
+    "test": 0.15
+  },
+  "feature_names": [
+    "url_length",
+    "hostname_length",
+    "path_length",
+    "query_length",
+    "fragment_length",
+    "dot_count",
+    "hyphen_count",
+    "digit_count",
+    "at_count",
+    "percent_count",
+    "slash_count",
+    "question_count",
+    "equal_count",
+    "underscore_count",
+    "ampersand_count",
+    "subdomain_count",
+    "path_depth",
+    "query_param_count",
+    "has_ip",
+    "has_explicit_port",
+    "is_https",
+    "url_entropy",
+    "digit_ratio",
+    "special_char_ratio",
+    "letter_ratio",
+    "has_punycode",
+    "has_percent_encoding",
+    "suspicious_keyword_count",
+    "has_userinfo",
+    "has_double_slash_in_path"
+  ],
+  "feature_count": 30,
+  "label_convention": {
+    "0": "legitimate",
+    "1": "phishing"
+  },
+  "source_mask": {
+    "1": "PhiUSIIL",
+    "2": "LegitPhish",
+    "3": "both"
+  },
+  "source_fingerprints": {
+    "phi": "a236549cd369cd80bd478ff8e1779cbf44c58d5c3f79f7a51a1adbed7d06d1c6",
+    "legitphish": "8685e7901c3b4e73eb43c106cb166cc932dd14f76960a032c713c2c32f09dbcd",
+    "holdout": "d68b3cd0648dcf9c775347416ad1a8995e8a025921fbe3871ca6158d4db3c3a1",
+    "psl": "b16474c7928c9cfba39539a6b40d546266e4b1f5576b4d8d5fe849ec5b2a0272"
+  },
+  "holdout": {
+    "rows": 116600,
+    "exact_unique_urls": 115231,
+    "canonical_unique_urls": 115216,
+    "unique_groups": 93706,
+    "invalid_url_rows": 1,
+    "label_values_read": false,
+    "sha256": "d68b3cd0648dcf9c775347416ad1a8995e8a025921fbe3871ca6158d4db3c3a1",
+    "phase12_rule": "exclude every conflicting canonical URL; retain first occurrence of same-label duplicates"
+  },
+  "sources": {
+    "phi_rows": 235795,
+    "legitphish_rows": 101219,
+    "PhiUSIIL_missing_or_invalid_labels": 0,
+    "LegitPhish_missing_or_invalid_labels": 1
+  },
+  "exclusions": {
+    "development_invalid_url_rows": 1309,
+    "development_overlap_url_rows": 774,
+    "development_overlap_group_rows": 23689,
+    "development_overlap_union_rows": 23689,
+    "development_unique_url_overlap": 603,
+    "development_unique_group_overlap": 7166,
+    "conflicting_canonical_urls": 0,
+    "conflicting_rows_excluded": 0,
+    "same_label_duplicate_rows_removed": 35898
+  },
+  "clean_rows": 276117,
+  "unique_groups": 215999,
+  "splits": {
+    "train": {
+      "rows": 193282,
+      "groups": 151199,
+      "legitimate": 88174,
+      "phishing": 105108,
+      "phi_rows": 150259,
+      "legitphish_rows": 67135,
+      "both_sources_rows": 24112,
+      "source_class": {
+        "phi_0": 87979,
+        "phi_1": 62280,
+        "legitphish_0": 24307,
+        "legitphish_1": 42828
+      }
+    },
+    "val": {
+      "rows": 41418,
+      "groups": 32403,
+      "legitimate": 18895,
+      "phishing": 22523,
+      "phi_rows": 32198,
+      "legitphish_rows": 14386,
+      "both_sources_rows": 5166,
+      "source_class": {
+        "phi_0": 18853,
+        "phi_1": 13345,
+        "legitphish_0": 5208,
+        "legitphish_1": 9178
+      }
+    },
+    "test": {
+      "rows": 41417,
+      "groups": 32397,
+      "legitimate": 18894,
+      "phishing": 22523,
+      "phi_rows": 32197,
+      "legitphish_rows": 14386,
+      "both_sources_rows": 5166,
+      "source_class": {
+        "phi_0": 18852,
+        "phi_1": 13345,
+        "legitphish_0": 5208,
+        "legitphish_1": 9178
+      }
+    }
+  },
+  "artifact_fingerprints": {
+    "train": "0ea472bf58589581eefaff8f1e343082aa2750a5ad2d85f6ab0fc2ebdb091303",
+    "val": "d68d2478167cb4f1c9c76a5a993aaed2f15a7e00791a4fbf5e63708cca07c324",
+    "test": "c73a1300a73eaf91ee8c7ce5418760b320866b588ab2a2697291e4453b6f7a78",
+    "manifest": "37eb358eafcbf02b20503984118fb387c101de555818a7c25e4a60eaba80482c",
+    "scaler": "bd3ceef23fcfb9d723ed29cab1b216966e159683c8eed5cd20b009c53d2d9ffd"
+  },
+  "scaler_fit_rows": 193282,
+  "scaler_mean": [
+    35.37015345453793,
+    20.090117031073767,
+    4.807266067197152,
+    1.8598317484297555,
+    0.1098653780486543,
+    2.531487670864333,
+    0.2640235510808042,
+    4.3490030111443385,
+    0.00525139433573742,
+    0.024596185883838124,
+    2.5941991494293313,
+    0.023059570989538602,
+    0.048649124077772374,
+    0.06298051551618879,
+    0.029345722829854825,
+    0.7590825839964405,
+    0.45563994577870676,
+    0.04716424705870179,
+    0.18066348651193592,
+    0.14785649982926502,
+    0.6120487163833156,
+    3.9662442344109907,
+    0.10728688523367574,
+    0.2058563715199531,
+    0.6868567476031238,
+    0.0006467234403617513,
+    0.0040510756304260095,
+    0.01776678635361803,
+    3.104272513736406e-05,
+    0.0014124439937500646
+  ],
+  "scaler_scale": [
+    37.52722860501344,
+    8.868569001518212,
+    18.173640732492327,
+    23.29899670574494,
+    19.016074966543865,
+    1.0112949163853502,
+    1.221645777238661,
+    10.913968637530377,
+    0.09260902498173065,
+    0.6886847150845663,
+    1.0360215204717151,
+    0.17589885072845524,
+    0.7414121072532336,
+    0.5100187165163683,
+    0.4161923636339576,
+    0.617093696407464,
+    0.913771133770417,
+    0.48689137056853127,
+    0.3847391209028808,
+    0.35495768098116387,
+    0.48728337254355375,
+    0.30608116692537285,
+    0.1796549141091029,
+    0.04733924451252,
+    0.20780749001016754,
+    0.02542253309865116,
+    0.06351900830985309,
+    0.14777854876688348,
+    0.005571513392830876,
+    0.03755594487847162
+  ],
+  "versions": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "sklearn": "1.10.0"
+  },
+  "seconds": 97.23379393899813
+}

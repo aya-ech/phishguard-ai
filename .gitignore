@@ -1,7 +1,20 @@
 .venv/
+venv/
+env/
 __pycache__/
 .ipynb_checkpoints/
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+secrets/
 # Donnees et modeles : trop lourds pour Git, a partager par Drive
 data/raw/**
 data/processed/**
@@ -9,3 +22,27 @@ models/**
 !**/.gitkeep
 !data/**/
 !models/**/
+
+# Livraison URL : sorties binaires et intermediaires regenerables, uniquement locales.
+# Les CSV d'historique et les JSON agreges restent versionnables pour l'audit.
+/reports/url/**/*.npz
+/reports/url/**/*.npy
+/reports/url/**/*.pkl
+/reports/url/**/*.pickle
+/reports/url/**/*.joblib
+/reports/url/**/*.keras
+/reports/url/**/*.h5
+/reports/url/**/logs/
+/reports/url/**/tensorboard/
+/reports/url/**/tmp/
+/reports/url/**/temp/
+/reports/url/**/*.log
+/reports/url/**/*.tmp
+/reports/url/**/*.bak
+/reports/url/**/*~
+/phishguard/url_model/*.pyc
+/notebooks/.virtual_documents/
+
+# Metadonnees indispensables a predict_url : ne jamais exclure avec les modeles.
+!/reports/url/v2/10_preparation.json
+!/reports/url/v2/11_selection.json

@@ -1,0 +1,141 @@
+{
+  "architecture": [
+    30,
+    64,
+    32,
+    1
+  ],
+  "trainable_parameters": 4097,
+  "hyperparameters": {
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "loss": "BinaryCrossentropy",
+    "batch_size": 256,
+    "max_epochs": 50,
+    "seed": 42,
+    "shuffle": true,
+    "early_stopping_monitor": "val_loss",
+    "patience": 7,
+    "restore_best_weights": true,
+    "checkpoint_monitor": "val_loss",
+    "classification_threshold": 0.5
+  },
+  "epochs_run": 29,
+  "best_epoch": 22,
+  "best_val_loss": 0.019052822142839432,
+  "mean_epoch_seconds": 4.62400575803415,
+  "fit_seconds": 135.7936400059989,
+  "epoch_seconds": [
+    8.442001972000071,
+    4.3861207329991885,
+    7.449139549000392,
+    7.41195536899977,
+    4.879867146999459,
+    4.371400100999381,
+    4.467399243998443,
+    3.0680906159996084,
+    3.751477048999732,
+    3.952595590999408,
+    4.103297752000799,
+    5.381346960999508,
+    3.818860080999002,
+    3.768622552999659,
+    3.502521403999708,
+    3.1241098469999997,
+    3.1152729469995393,
+    2.9463316749988735,
+    4.343766992999008,
+    9.791059897001105,
+    10.309049104000223,
+    4.81725079699936,
+    4.159237058000144,
+    3.708966882999448,
+    3.5758687159996043,
+    2.8665359009992244,
+    2.889836569000181,
+    2.854483271999925,
+    2.83970120199956
+  ],
+  "best_epoch_history": {
+    "accuracy": 0.9964918494224548,
+    "loss": 0.017980173230171204,
+    "pr_auc": 0.9984685778617859,
+    "precision": 0.9994560480117798,
+    "recall": 0.9923256039619446,
+    "roc_auc": 0.9980043172836304,
+    "val_accuracy": 0.9962612390518188,
+    "val_loss": 0.019052822142839432,
+    "val_pr_auc": 0.9982012510299683,
+    "val_precision": 0.9990650415420532,
+    "val_recall": 0.9921740293502808,
+    "val_roc_auc": 0.9976108074188232
+  },
+  "validation_metrics": {
+    "threshold": 0.5,
+    "accuracy": 0.9962612587095678,
+    "precision": 0.9990650460798718,
+    "recall": 0.9921740283857275,
+    "f1": 0.9956076134699854,
+    "specificity": 0.9993078900533914,
+    "roc_auc": 0.9979532392274694,
+    "pr_auc_trapezoid": 0.9983412130318836,
+    "average_precision": 0.9983392902398105,
+    "tn": 20214,
+    "fp": 14,
+    "fn": 118,
+    "tp": 14960
+  },
+  "majority_baseline": {
+    "accuracy": 0.5729337789610831,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "specificity": 1.0
+  },
+  "reload_max_abs_difference": 0.0,
+  "input_fingerprints_before": {
+    "manifest": "8cd0d78075c2ead1770144c76955e145fc264f4f0fc73d052544e29354d6924f",
+    "scaler": "138c17f53636562c88535dcd08770b4fd8576a9b3e16f09787f50d6cd0893e63",
+    "feature_metadata": "25b14cc33f2f10bd918a2a912ccfd5bcc1f65904acedcfbc23cf7eb482cd3241",
+    "test": "00d07a0ef2a14523895c276ae776e3a0e28ec1a02f55cf5350633027d2661409",
+    "train": "5f0a1a7418befb28b63fe14fcbcd42b40cc3ef5e60eae0b35fcc65b9591607f5",
+    "val": "7323cbfedcde0da7144e880104174b6d06f00a639ab14d0c6a51517f96b9c24a"
+  },
+  "input_fingerprints_after": {
+    "manifest": "8cd0d78075c2ead1770144c76955e145fc264f4f0fc73d052544e29354d6924f",
+    "scaler": "138c17f53636562c88535dcd08770b4fd8576a9b3e16f09787f50d6cd0893e63",
+    "feature_metadata": "25b14cc33f2f10bd918a2a912ccfd5bcc1f65904acedcfbc23cf7eb482cd3241",
+    "test": "00d07a0ef2a14523895c276ae776e3a0e28ec1a02f55cf5350633027d2661409",
+    "train": "5f0a1a7418befb28b63fe14fcbcd42b40cc3ef5e60eae0b35fcc65b9591607f5",
+    "val": "7323cbfedcde0da7144e880104174b6d06f00a639ab14d0c6a51517f96b9c24a"
+  },
+  "model_sha256": "f91338d41053c640096ef4131f177c7e93f15d631119c575332b005026e957dc",
+  "history_sha256": "ad4cfbdf63837f04814caaac54be3f026becfb8d3d84910761177c7308ec1ac4",
+  "dataset_sha256": "a236549cd369cd80bd478ff8e1779cbf44c58d5c3f79f7a51a1adbed7d06d1c6",
+  "psl_sha256": "b16474c7928c9cfba39539a6b40d546266e4b1f5576b4d8d5fe849ec5b2a0272",
+  "versions": {
+    "tensorflow": "2.22.1",
+    "keras": "3.16.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "sklearn": "1.10.0",
+    "joblib": "1.6.0"
+  },
+  "cpu": {
+    "intra_op_threads": 2,
+    "inter_op_threads": 2,
+    "devices": [
+      "/physical_device:CPU:0"
+    ]
+  },
+  "train_rows": 164759,
+  "val_rows": 35306,
+  "test_shape_header_only": [
+    35305,
+    30
+  ],
+  "label_convention": {
+    "0": "legitimate",
+    "1": "phishing"
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "experiment": "url_generalization_v2_external_phase12",
+  "dataset": "URL-Phish v2, DOI 10.17632/65z9twcx3r.2",
+  "label_convention": {
+    "0": "legitimate",
+    "1": "phishing"
+  },
+  "holdout_sha256": "d68b3cd0648dcf9c775347416ad1a8995e8a025921fbe3871ca6158d4db3c3a1",
+  "selection_sha256": "d8fdecbbcd3d59dd61cbb96cf04dcc666f8e15e26336d3450cdf3096b5ac8f67",
+  "model_file": "ann2_seed42.keras",
+  "model_sha256": "0d32faa8679aba486b1ebe2a43f1405c2babe099193d4d490625c8e2035f2d3d",
+  "scaler_sha256": "bd3ceef23fcfb9d723ed29cab1b216966e159683c8eed5cd20b009c53d2d9ffd",
+  "threshold": 0.53,
+  "score_interpretation": "sigmoid score, not calibrated probability",
+  "cpu": {
+    "intra_op_threads": 2,
+    "inter_op_threads": 2,
+    "devices": [
+      "/physical_device:CPU:0"
+    ]
+  },
+  "cleaning": {
+    "raw_rows": 116600,
+    "invalid_or_missing_label_rows": 0,
+    "invalid_url_rows": 1,
+    "conflicting_canonical_keys": 0,
+    "conflicting_rows_excluded": 0,
+    "same_label_duplicate_rows_removed": 1383,
+    "evaluated_rows": 115216,
+    "legitimate": 98639,
+    "phishing": 16577,
+    "domain_groups": 93706
+  },
+  "separation": {
+    "shared_canonical_urls": 0,
+    "shared_domain_groups": 0,
+    "development_rows": 276117
+  },
+  "metrics": {
+    "threshold": 0.53,
+    "rows": 115216,
+    "legitimate": 98639,
+    "phishing": 16577,
+    "balanced_accuracy": 0.5322687542672642,
+    "macro_f1": 0.20507097293953722,
+    "precision_phishing": 0.15242298147076935,
+    "recall_phishing": 0.9855221089461301,
+    "specificity": 0.0790153995883981,
+    "tn": 7794,
+    "fp": 90845,
+    "fn": 240,
+    "tp": 16337,
+    "roc_auc": 0.4306587671786031,
+    "pr_auc_trapezoid": 0.21269142091493737,
+    "average_precision": 0.11887161500935672,
+    "accuracy": 0.20944139702819053,
+    "f1_phishing": 0.26401312227797574,
+    "precision_legitimate": 0.9701269604182226,
+    "recall_legitimate": 0.0790153995883981,
+    "f1_legitimate": 0.1461288236010987,
+    "confusion_matrix": [
+      [
+        7794,
+        90845
+      ],
+      [
+        240,
+        16337
+      ]
+    ]
+  },
+  "group_bootstrap": {
+    "rows": 115216,
+    "groups": 93706,
+    "replicates": 500,
+    "seed": 42,
+    "intervals": {
+      "macro_f1": {
+        "lower_95": 0.17332965800043226,
+        "upper_95": 0.24263027759879421
+      },
+      "balanced_accuracy": {
+        "lower_95": 0.5293265577561005,
+        "upper_95": 0.534843122930978
+      }
+    }
+  },
+  "figures": {
+    "confusion": "reports/url/v2/figures/12_external_confusion.png",
+    "roc": "reports/url/v2/figures/12_external_roc.png",
+    "precision_recall": "reports/url/v2/figures/12_external_precision_recall.png",
+    "scores": "reports/url/v2/figures/12_external_scores.png"
+  },
+  "seconds": 21.272581286000786,
+  "provenance_limit": "PhishTank collection partly shared with LegitPhish"
+}
