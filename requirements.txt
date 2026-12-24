@@ -3,3 +3,5 @@ pandas
 scikit-learn
 streamlit
 pytest
+torch
+transformers==5.24.1
