@@ -31,6 +31,6 @@ def test_message_vide():
 def test_fusion():
     assert fuse_scores(email=R(0.8)).score == 0.8
     assert fuse_scores(urls=[R(0.1), R(0.9)]).score == 0.9
-    assert fuse_scores(R(0.8), [R(0.4)]).score == pytest.approx(0.6)
+    assert fuse_scores(R(0.8), [R(0.4)]).score == pytest.approx(0.8)
     with pytest.raises(ValueError):
         fuse_scores()

@@ -4,3 +4,5 @@ scikit-learn
 tldextract
 streamlit
 pytest
+torch
+transformers==5.24.1
