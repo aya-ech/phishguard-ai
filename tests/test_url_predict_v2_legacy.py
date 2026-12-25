@@ -6,7 +6,7 @@ import numpy as np
 import pytest
 
 from phishguard.common.contracts import ModalityResult
-from phishguard.url_model import predict_url as module
+from phishguard.url_model import predict_url_v2 as module
 from phishguard.url_model.feature_extraction import FEATURE_NAMES
 
 

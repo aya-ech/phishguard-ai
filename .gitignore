@@ -46,3 +46,6 @@ models/**
 # Metadonnees indispensables a predict_url : ne jamais exclure avec les modeles.
 !/reports/url/v2/10_preparation.json
 !/reports/url/v2/11_selection.json
+
+# Archives de livraison URL
+/url_*artifacts*.tar.gz
