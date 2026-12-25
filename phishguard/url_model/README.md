@@ -1,3 +1,11 @@
+> **Mise à jour — URL V3**
+>
+> Le modèle actuellement utilisé est ANN1 V3 Full.
+> Le point d'entrée `predict_url.py` utilise désormais V3.
+> L'ancienne version V2 est conservée dans `predict_url_v2.py`.
+> Ce document décrit principalement les phases historiques V1 et V2.
+> Voir [README_V3.md](README_V3.md) pour la documentation actuelle.
+
 # Module de détection des URL
 
 Ce module appartient au membre 2. L'architecture commune du projet est conservée :
