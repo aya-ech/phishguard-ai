@@ -1,6 +1,5 @@
-"""MEMBRE 2 - Caracteristiques lexicales. L'URL n'est jamais ouverte."""
+"""Compatibilité pour les imports existants du module URL."""
 
+from .feature_extraction import FEATURE_NAMES, extract_features, extract_features_batch
 
-def extract_features(url: str) -> dict[str, float]:
-    # TODO membre 2 : longueur, nombre de points, presence d'une IP, HTTPS, mots suspects...
-    raise NotImplementedError
+__all__ = ["FEATURE_NAMES", "extract_features", "extract_features_batch"]

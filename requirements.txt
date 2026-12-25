@@ -1,6 +1,7 @@
 # Socle commun (application + preparation des donnees)
 pandas
 scikit-learn
+tldextract
 streamlit
 pytest
 torch

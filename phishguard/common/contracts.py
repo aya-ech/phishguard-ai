@@ -5,7 +5,7 @@ from dataclasses import dataclass, field
 @dataclass
 class ModalityResult:
     """Sortie de predict_email et de predict_url."""
-    score: float                 # probabilite de phishing, entre 0 et 1
+    score: float  # score de phishing entre 0 et 1, pas necessairement calibre
     threshold: float             # seuil choisi sur la validation
     model: str                   # ex. "distilbert", "ann_v2"
     indices: list[str] = field(default_factory=list)  # indices reellement observes

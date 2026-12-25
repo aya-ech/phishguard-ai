@@ -1,0 +1,749 @@
+{
+  "frozen": {
+    "input_fingerprints": {
+      "manifest": "8cd0d78075c2ead1770144c76955e145fc264f4f0fc73d052544e29354d6924f",
+      "train": "5f0a1a7418befb28b63fe14fcbcd42b40cc3ef5e60eae0b35fcc65b9591607f5",
+      "val": "7323cbfedcde0da7144e880104174b6d06f00a639ab14d0c6a51517f96b9c24a",
+      "test": "00d07a0ef2a14523895c276ae776e3a0e28ec1a02f55cf5350633027d2661409",
+      "scaler": "138c17f53636562c88535dcd08770b4fd8576a9b3e16f09787f50d6cd0893e63",
+      "feature_metadata": "25b14cc33f2f10bd918a2a912ccfd5bcc1f65904acedcfbc23cf7eb482cd3241"
+    },
+    "model_sha256": {
+      "ann_baseline": "f91338d41053c640096ef4131f177c7e93f15d631119c575332b005026e957dc",
+      "ann_improved": "4f218ee8ff3f11f3d06a98433bad0694771e093a30acd96203359d374520bac4"
+    },
+    "selection_sha256": "15049852ad516c69ecef161972f9bfd7e9ed457906fe7c2febc41b107ec18d8c",
+    "threshold": 0.52
+  },
+  "test_rows": 35305,
+  "test_metrics_ann2": {
+    "threshold": 0.52,
+    "accuracy": 0.9960912052117263,
+    "precision": 0.9993983152827918,
+    "recall": 0.9914444886589734,
+    "f1": 0.9954055133839392,
+    "specificity": 0.9995550501804519,
+    "roc_auc": 0.9977163475623434,
+    "pr_auc_trapezoid": 0.9982196720630236,
+    "average_precision": 0.9982174597917197,
+    "tn": 20218,
+    "fp": 9,
+    "fn": 129,
+    "tp": 14949
+  },
+  "test_metrics_ann1": {
+    "threshold": 0.5,
+    "accuracy": 0.9960062314119813,
+    "precision": 0.9993314167279534,
+    "recall": 0.9913118450722908,
+    "f1": 0.9953054769435659,
+    "specificity": 0.9995056113116132,
+    "roc_auc": 0.997747372272315,
+    "pr_auc_trapezoid": 0.9982507604522892,
+    "average_precision": 0.9982486358013976,
+    "tn": 20217,
+    "fp": 10,
+    "fn": 131,
+    "tp": 14947
+  },
+  "groups": {
+    "false_negative": {
+      "count": 129,
+      "score": {
+        "median": 0.008150194771587849,
+        "p10": 0.0025692428462207317,
+        "p90": 0.10601906478404999
+      },
+      "features": {
+        "url_length": {
+          "median": 28.0,
+          "mean": 30.488372802734375,
+          "positive_fraction": 1.0
+        },
+        "hostname_length": {
+          "median": 20.0,
+          "mean": 22.488372802734375,
+          "positive_fraction": 1.0
+        },
+        "path_length": {
+          "median": 0.0,
+          "mean": 0.0,
+          "positive_fraction": 0.0
+        },
+        "query_length": {
+          "median": 0.0,
+          "mean": 0.0,
+          "positive_fraction": 0.0
+        },
+        "url_entropy": {
+          "median": 3.950974464416504,
+          "mean": 3.9351582527160645,
+          "positive_fraction": 1.0
+        },
+        "is_https": {
+          "median": 1.0,
+          "mean": 1.0,
+          "positive_fraction": 1.0
+        },
+        "subdomain_count": {
+          "median": 1.0,
+          "mean": 1.0930233001708984,
+          "positive_fraction": 1.0
+        },
+        "has_ip": {
+          "median": 0.0,
+          "mean": 0.0,
+          "positive_fraction": 0.0
+        },
+        "digit_ratio": {
+          "median": 0.0,
+          "mean": 0.017467204481363297,
+          "positive_fraction": 0.17829457364341086
+        },
+        "special_char_ratio": {
+          "median": 0.18518517911434174,
+          "mean": 0.1892760843038559,
+          "positive_fraction": 1.0
+        },
+        "suspicious_keyword_count": {
+          "median": 0.0,
+          "mean": 0.0,
+          "positive_fraction": 0.0
+        },
+        "has_percent_encoding": {
+          "median": 0.0,
+          "mean": 0.0,
+          "positive_fraction": 0.0
+        },
+        "has_userinfo": {
+          "median": 0.0,
+          "mean": 0.0,
+          "positive_fraction": 0.0
+        },
+        "has_punycode": {
+          "median": 0.0,
+          "mean": 0.0,
+          "positive_fraction": 0.0
+        }
+      }
+    },
+    "true_positive": {
+      "count": 14949,
+      "score": {
+        "median": 1.0,
+        "p10": 1.0,
+        "p90": 1.0
+      },
+      "features": {
+        "url_length": {
+          "median": 32.0,
+          "mean": 43.781455993652344,
+          "positive_fraction": 1.0
+        },
+        "hostname_length": {
+          "median": 21.0,
+          "mean": 25.60913848876953,
+          "positive_fraction": 1.0
+        },
+        "path_length": {
+          "median": 1.0,
+          "mean": 5.123820781707764,
+          "positive_fraction": 0.5164225031774701
+        },
+        "query_length": {
+          "median": 0.0,
+          "mean": 5.3115925788879395,
+          "positive_fraction": 0.05886681383370125
+        },
+        "url_entropy": {
+          "median": 4.026360511779785,
+          "mean": 4.06793212890625,
+          "positive_fraction": 1.0
+        },
+        "is_https": {
+          "median": 0.0,
+          "mean": 0.4053782820701599,
+          "positive_fraction": 0.40537828617298816
+        },
+        "subdomain_count": {
+          "median": 1.0,
+          "mean": 0.919727087020874,
+          "positive_fraction": 0.6693424309318349
+        },
+        "has_ip": {
+          "median": 0.0,
+          "mean": 0.006354940123856068,
+          "positive_fraction": 0.006354940129774567
+        },
+        "digit_ratio": {
+          "median": 0.0,
+          "mean": 0.06448385864496231,
+          "positive_fraction": 0.4441099739112984
+        },
+        "special_char_ratio": {
+          "median": 0.1964285671710968,
+          "mean": 0.19372333586215973,
+          "positive_fraction": 1.0
+        },
+        "suspicious_keyword_count": {
+          "median": 0.0,
+          "mean": 0.04301290959119797,
+          "positive_fraction": 0.040203358084152784
+        },
+        "has_percent_encoding": {
+          "median": 0.0,
+          "mean": 0.0066225165501236916,
+          "positive_fraction": 0.006622516556291391
+        },
+        "has_userinfo": {
+          "median": 0.0,
+          "mean": 0.00020068231970071793,
+          "positive_fraction": 0.0002006823198876179
+        },
+        "has_punycode": {
+          "median": 0.0,
+          "mean": 0.0012709880247712135,
+          "positive_fraction": 0.0012709880259549134
+        }
+      }
+    },
+    "false_positive": {
+      "count": 9,
+      "score": {
+        "median": 0.7587504386901855,
+        "p10": 0.5675060749053955,
+        "p90": 0.8780618906021118
+      },
+      "features": {
+        "url_length": {
+          "median": 36.0,
+          "mean": 34.66666793823242,
+          "positive_fraction": 1.0
+        },
+        "hostname_length": {
+          "median": 28.0,
+          "mean": 26.66666603088379,
+          "positive_fraction": 1.0
+        },
+        "path_length": {
+          "median": 0.0,
+          "mean": 0.0,
+          "positive_fraction": 0.0
+        },
+        "query_length": {
+          "median": 0.0,
+          "mean": 0.0,
+          "positive_fraction": 0.0
+        },
+        "url_entropy": {
+          "median": 4.042497634887695,
+          "mean": 4.07990837097168,
+          "positive_fraction": 1.0
+        },
+        "is_https": {
+          "median": 1.0,
+          "mean": 1.0,
+          "positive_fraction": 1.0
+        },
+        "subdomain_count": {
+          "median": 1.0,
+          "mean": 1.0,
+          "positive_fraction": 0.7777777777777778
+        },
+        "has_ip": {
+          "median": 0.0,
+          "mean": 0.0,
+          "positive_fraction": 0.0
+        },
+        "digit_ratio": {
+          "median": 0.0,
+          "mean": 0.09358850121498108,
+          "positive_fraction": 0.4444444444444444
+        },
+        "special_char_ratio": {
+          "median": 0.1944444477558136,
+          "mean": 0.19275858998298645,
+          "positive_fraction": 1.0
+        },
+        "suspicious_keyword_count": {
+          "median": 0.0,
+          "mean": 0.1111111119389534,
+          "positive_fraction": 0.1111111111111111
+        },
+        "has_percent_encoding": {
+          "median": 0.0,
+          "mean": 0.0,
+          "positive_fraction": 0.0
+        },
+        "has_userinfo": {
+          "median": 0.0,
+          "mean": 0.0,
+          "positive_fraction": 0.0
+        },
+        "has_punycode": {
+          "median": 0.0,
+          "mean": 0.0,
+          "positive_fraction": 0.0
+        }
+      }
+    },
+    "true_negative": {
+      "count": 20218,
+      "score": {
+        "median": 0.002977323019877076,
+        "p10": 0.001941802678629756,
+        "p90": 0.008556254208087921
+      },
+      "features": {
+        "url_length": {
+          "median": 27.0,
+          "mean": 27.218765258789062,
+          "positive_fraction": 1.0
+        },
+        "hostname_length": {
+          "median": 19.0,
+          "mean": 19.218765258789062,
+          "positive_fraction": 1.0
+        },
+        "path_length": {
+          "median": 0.0,
+          "mean": 0.0,
+          "positive_fraction": 0.0
+        },
+        "query_length": {
+          "median": 0.0,
+          "mean": 0.0,
+          "positive_fraction": 0.0
+        },
+        "url_entropy": {
+          "median": 3.866729259490967,
+          "mean": 3.8519349098205566,
+          "positive_fraction": 1.0
+        },
+        "is_https": {
+          "median": 1.0,
+          "mean": 1.0,
+          "positive_fraction": 1.0
+        },
+        "subdomain_count": {
+          "median": 1.0,
+          "mean": 1.0282915830612183,
+          "positive_fraction": 0.9997032347413196
+        },
+        "has_ip": {
+          "median": 0.0,
+          "mean": 0.0,
+          "positive_fraction": 0.0
+        },
+        "digit_ratio": {
+          "median": 0.0,
+          "mean": 0.002048768335953355,
+          "positive_fraction": 0.026214264516767238
+        },
+        "special_char_ratio": {
+          "median": 0.19230769574642181,
+          "mean": 0.19812683761119843,
+          "positive_fraction": 1.0
+        },
+        "suspicious_keyword_count": {
+          "median": 0.0,
+          "mean": 0.0002473043859936297,
+          "positive_fraction": 0.0002473043822336532
+        },
+        "has_percent_encoding": {
+          "median": 0.0,
+          "mean": 0.0,
+          "positive_fraction": 0.0
+        },
+        "has_userinfo": {
+          "median": 0.0,
+          "mean": 0.0,
+          "positive_fraction": 0.0
+        },
+        "has_punycode": {
+          "median": 0.0,
+          "mean": 0.0,
+          "positive_fraction": 0.0
+        }
+      }
+    }
+  },
+  "representation_overlap": {
+    "train_val": {
+      "shared_unique_vectors": 5344,
+      "train_rows_affected": 106484,
+      "val_rows_affected": 25420,
+      "shared_vectors_with_cross_partition_label_conflict": 311
+    },
+    "train_test": {
+      "shared_unique_vectors": 5438,
+      "train_rows_affected": 106892,
+      "test_rows_affected": 26023,
+      "shared_vectors_with_cross_partition_label_conflict": 326
+    },
+    "val_test": {
+      "shared_unique_vectors": 3296,
+      "val_rows_affected": 22748,
+      "test_rows_affected": 23045,
+      "shared_vectors_with_cross_partition_label_conflict": 129
+    }
+  },
+  "permutation_importance": {
+    "dataset": "validation",
+    "seed": 42,
+    "repeats": 3,
+    "baseline_f1": 0.9958067092651757,
+    "features": {
+      "url_length": {
+        "mean_f1_drop": 0.005733906903827283,
+        "std_f1_drop": 0.0001078029050127444,
+        "repeats": [
+          0.005734566833512478,
+          0.00560154712090033,
+          0.005865606757069042
+        ]
+      },
+      "hostname_length": {
+        "mean_f1_drop": 0.027223710534135786,
+        "std_f1_drop": 0.0008427388389758693,
+        "repeats": [
+          0.028282020905130323,
+          0.02621990021587195,
+          0.02716921048140508
+        ]
+      },
+      "path_length": {
+        "mean_f1_drop": 0.01184842364492511,
+        "std_f1_drop": 0.00011534853101425433,
+        "repeats": [
+          0.011942632233396755,
+          0.011685987300484868,
+          0.011916651400893707
+        ]
+      },
+      "query_length": {
+        "mean_f1_drop": 0.002182226152476393,
+        "std_f1_drop": 0.00035256090036050444,
+        "repeats": [
+          0.0016869125806801,
+          0.0024793514322904997,
+          0.0023804144444585784
+        ]
+      },
+      "fragment_length": {
+        "mean_f1_drop": 6.618068314086696e-05,
+        "std_f1_drop": 5.422503854231463e-05,
+        "repeats": [
+          6.627665286285112e-05,
+          -2.790875697211703e-07,
+          0.00013254448412947095
+        ]
+      },
+      "dot_count": {
+        "mean_f1_drop": 0.0016279005688662658,
+        "std_f1_drop": 9.580398842378759e-05,
+        "repeats": [
+          0.0016390705382968163,
+          0.0017392515928653651,
+          0.0015053795754366162
+        ]
+      },
+      "hyphen_count": {
+        "mean_f1_drop": 0.0054636954209612565,
+        "std_f1_drop": 0.0005213820990964555,
+        "repeats": [
+          0.005474302961374855,
+          0.004819897680577667,
+          0.006096885620931247
+        ]
+      },
+      "digit_count": {
+        "mean_f1_drop": 0.004693772095324141,
+        "std_f1_drop": 0.00014828780349101023,
+        "repeats": [
+          0.004683820891542068,
+          0.004517337556501522,
+          0.0048801578379288335
+        ]
+      },
+      "at_count": {
+        "mean_f1_drop": 0.005143200716723954,
+        "std_f1_drop": 0.0001416961727944297,
+        "repeats": [
+          0.005077618476486134,
+          0.00501200727842066,
+          0.005339976395265067
+        ]
+      },
+      "percent_count": {
+        "mean_f1_drop": 0.0008057602462312463,
+        "std_f1_drop": 8.253589839565174e-05,
+        "repeats": [
+          0.0008278245513126947,
+          0.0008939910606868828,
+          0.0006954651266941614
+        ]
+      },
+      "slash_count": {
+        "mean_f1_drop": 0.16358436745764773,
+        "std_f1_drop": 0.0013458704538180009,
+        "repeats": [
+          0.16502872604799457,
+          0.16178867891027437,
+          0.1639356974146743
+        ]
+      },
+      "question_count": {
+        "mean_f1_drop": 0.019404367891716068,
+        "std_f1_drop": 0.0002788051949560576,
+        "repeats": [
+          0.019778530145120876,
+          0.019324992202188418,
+          0.01910958132783891
+        ]
+      },
+      "equal_count": {
+        "mean_f1_drop": 0.00255553064372153,
+        "std_f1_drop": 9.435653992858138e-05,
+        "repeats": [
+          0.002445933803749578,
+          0.002544403845148424,
+          0.002676254282266588
+        ]
+      },
+      "underscore_count": {
+        "mean_f1_drop": 0.0006621441734768382,
+        "std_f1_drop": 0.00011793045813065828,
+        "repeats": [
+          0.0005627540983814683,
+          0.0008278245513126947,
+          0.0005958538707363514
+        ]
+      },
+      "ampersand_count": {
+        "mean_f1_drop": 0.0021496179215893343,
+        "std_f1_drop": 9.729223892706519e-05,
+        "repeats": [
+          0.0021824813313242597,
+          0.002248895623680025,
+          0.0020174768097637186
+        ]
+      },
+      "subdomain_count": {
+        "mean_f1_drop": 0.07372875794136713,
+        "std_f1_drop": 0.000638449881836025,
+        "repeats": [
+          0.07371512510675982,
+          0.07295372527682054,
+          0.07451742344052104
+        ]
+      },
+      "path_depth": {
+        "mean_f1_drop": 0.038587647556733606,
+        "std_f1_drop": 0.0008028353688977109,
+        "repeats": [
+          0.03752669902714134,
+          0.03876796741630728,
+          0.0394682762267522
+        ]
+      },
+      "query_param_count": {
+        "mean_f1_drop": 0.005437674307663139,
+        "std_f1_drop": 9.226723784361701e-05,
+        "repeats": [
+          0.005503237709428954,
+          0.005307189254582845,
+          0.0055025959589776186
+        ]
+      },
+      "has_ip": {
+        "mean_f1_drop": 0.0021163390972639786,
+        "std_f1_drop": 9.342925427264321e-05,
+        "repeats": [
+          0.0020500673948249393,
+          0.002248467798845466,
+          0.002050482098121531
+        ]
+      },
+      "has_explicit_port": {
+        "mean_f1_drop": 7.732165893710914e-05,
+        "std_f1_drop": 1.5619997386708923e-05,
+        "repeats": [
+          9.941167108562521e-05,
+          6.627665286285112e-05,
+          6.627665286285112e-05
+        ]
+      },
+      "is_https": {
+        "mean_f1_drop": 0.2599325466915087,
+        "std_f1_drop": 0.0021729061999919835,
+        "repeats": [
+          0.25803010929167625,
+          0.25879382974989573,
+          0.26297370103295425
+        ]
+      },
+      "url_entropy": {
+        "mean_f1_drop": 0.0009696762770512827,
+        "std_f1_drop": 0.00010918809751028027,
+        "repeats": [
+          0.0011240904549396635,
+          0.0008929763440627125,
+          0.0008919620321514721
+        ]
+      },
+      "digit_ratio": {
+        "mean_f1_drop": 0.012704984969085712,
+        "std_f1_drop": 0.00018100759665618665,
+        "repeats": [
+          0.012955198095661924,
+          0.012533073827628471,
+          0.012626682983966742
+        ]
+      },
+      "special_char_ratio": {
+        "mean_f1_drop": 0.00037798445578129947,
+        "std_f1_drop": 7.838539264602281e-05,
+        "repeats": [
+          0.0004331030078948972,
+          0.00026713134093625523,
+          0.00043371901851274597
+        ]
+      },
+      "letter_ratio": {
+        "mean_f1_drop": 0.0025314390394104067,
+        "std_f1_drop": 0.000229230195514351,
+        "repeats": [
+          0.0025412745042029394,
+          0.0028071405713698816,
+          0.0022459020426583987
+        ]
+      },
+      "has_punycode": {
+        "mean_f1_drop": 0.00043063546428108906,
+        "std_f1_drop": 7.153288481799073e-05,
+        "repeats": [
+          0.000463751378142252,
+          0.0004968599487401582,
+          0.0003312950659608571
+        ]
+      },
+      "has_percent_encoding": {
+        "mean_f1_drop": 0.0028199687776688056,
+        "std_f1_drop": 0.00012132429380874362,
+        "repeats": [
+          0.002973740919565482,
+          0.002808999113514732,
+          0.0026771662999262036
+        ]
+      },
+      "suspicious_keyword_count": {
+        "mean_f1_drop": 0.003061770184278519,
+        "std_f1_drop": 0.0003581543114937297,
+        "repeats": [
+          0.0031713589467042835,
+          0.0034352333116102196,
+          0.002578718294521054
+        ]
+      },
+      "has_userinfo": {
+        "mean_f1_drop": 0.0,
+        "std_f1_drop": 0.0,
+        "repeats": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "has_double_slash_in_path": {
+        "mean_f1_drop": 0.0018192336889273724,
+        "std_f1_drop": 0.00018881275402028066,
+        "repeats": [
+          0.002083485194238177,
+          0.0016538853449098445,
+          0.0017203305276340952
+        ]
+      }
+    }
+  },
+  "anonymous_examples": {
+    "false_negative": [
+      {
+        "row_id_sha256_prefix": "c762a7ae77bf",
+        "structure": "HTTPS · [hôte masqué] · 0 segment(s) de chemin · sans requête",
+        "score_sigmoid": 0.4388991892337799
+      },
+      {
+        "row_id_sha256_prefix": "79b56dffb6dc",
+        "structure": "HTTPS · [hôte masqué] · 0 segment(s) de chemin · sans requête",
+        "score_sigmoid": 0.41407206654548645
+      },
+      {
+        "row_id_sha256_prefix": "2fa87f752d0f",
+        "structure": "HTTPS · [hôte masqué] · 0 segment(s) de chemin · sans requête",
+        "score_sigmoid": 0.3989751935005188
+      }
+    ],
+    "false_positive": [
+      {
+        "row_id_sha256_prefix": "78d29c8e5547",
+        "structure": "HTTPS · [hôte masqué] · 0 segment(s) de chemin · sans requête",
+        "score_sigmoid": 0.5529845356941223
+      },
+      {
+        "row_id_sha256_prefix": "6adca0779bf1",
+        "structure": "HTTPS · [hôte masqué] · 0 segment(s) de chemin · sans requête",
+        "score_sigmoid": 0.571136474609375
+      },
+      {
+        "row_id_sha256_prefix": "ef30ce0878b9",
+        "structure": "HTTPS · [hôte masqué] · 0 segment(s) de chemin · sans requête",
+        "score_sigmoid": 0.6807951331138611
+      }
+    ]
+  },
+  "functional_cases": [
+    {
+      "case": "simple",
+      "valid": true,
+      "score_sigmoid": 1.0
+    },
+    {
+      "case": "legitimate_complex",
+      "valid": true,
+      "score_sigmoid": 1.0
+    },
+    {
+      "case": "suspicious_indicators",
+      "valid": true,
+      "score_sigmoid": 1.0
+    },
+    {
+      "case": "invalid",
+      "valid": false,
+      "reason": "ValueError"
+    },
+    {
+      "case": "very_long",
+      "valid": true,
+      "score_sigmoid": 1.0
+    },
+    {
+      "case": "encoded",
+      "valid": true,
+      "score_sigmoid": 1.0
+    },
+    {
+      "case": "ip_address",
+      "valid": true,
+      "score_sigmoid": 1.0
+    }
+  ],
+  "external": {
+    "status": "evaluated",
+    "summary_file": "07_external_results.json",
+    "remaining_rows": 62073,
+    "elapsed_seconds": 28.519228854000175
+  },
+  "elapsed_seconds": 10.199086216000069
+}

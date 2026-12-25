@@ -1,0 +1,63 @@
+{
+  "selected_model": "ann_improved",
+  "model_file": "ann_improved.keras",
+  "model_sha256": "4f218ee8ff3f11f3d06a98433bad0694771e093a30acd96203359d374520bac4",
+  "threshold": 0.52,
+  "selection_order": [
+    "validation_f1",
+    "validation_recall",
+    "validation_precision",
+    "fewer_parameters",
+    "faster_inference"
+  ],
+  "threshold_order": [
+    "validation_f1",
+    "validation_recall",
+    "lower_threshold"
+  ],
+  "threshold_grid": {
+    "start": 0.01,
+    "stop": 0.99,
+    "step": 0.01
+  },
+  "validation_at_05": {
+    "threshold": 0.5,
+    "accuracy": 0.9964028776978417,
+    "precision": 0.9993320419477657,
+    "recall": 0.9922403501790689,
+    "f1": 0.9957735698359347,
+    "specificity": 0.9995056357524224,
+    "roc_auc": 0.9978325465472889,
+    "pr_auc_trapezoid": 0.9982936884485856,
+    "average_precision": 0.9982917510576552,
+    "tn": 20218,
+    "fp": 10,
+    "fn": 117,
+    "tp": 14961
+  },
+  "validation_at_selected_threshold": {
+    "threshold": 0.52,
+    "accuracy": 0.9964312014954965,
+    "precision": 0.9993987975951903,
+    "recall": 0.9922403501790689,
+    "f1": 0.9958067092651757,
+    "specificity": 0.9995550721771801,
+    "roc_auc": 0.9978325465472889,
+    "pr_auc_trapezoid": 0.9982936884485856,
+    "average_precision": 0.9982917510576552,
+    "tn": 20219,
+    "fp": 9,
+    "fn": 117,
+    "tp": 14961
+  },
+  "input_fingerprints": {
+    "manifest": "8cd0d78075c2ead1770144c76955e145fc264f4f0fc73d052544e29354d6924f",
+    "train": "5f0a1a7418befb28b63fe14fcbcd42b40cc3ef5e60eae0b35fcc65b9591607f5",
+    "val": "7323cbfedcde0da7144e880104174b6d06f00a639ab14d0c6a51517f96b9c24a",
+    "test": "00d07a0ef2a14523895c276ae776e3a0e28ec1a02f55cf5350633027d2661409",
+    "scaler": "138c17f53636562c88535dcd08770b4fd8576a9b3e16f09787f50d6cd0893e63",
+    "feature_metadata": "25b14cc33f2f10bd918a2a912ccfd5bcc1f65904acedcfbc23cf7eb482cd3241"
+  },
+  "scaler_sha256": "138c17f53636562c88535dcd08770b4fd8576a9b3e16f09787f50d6cd0893e63",
+  "feature_metadata_sha256": "25b14cc33f2f10bd918a2a912ccfd5bcc1f65904acedcfbc23cf7eb482cd3241"
+}
