@@ -1,0 +1,161 @@
+% Partie 3 - A placer dans reports/fusion/ (a cote du dossier captures/)
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{amsmath,lmodern,geometry,graphicx,float,booktabs,tabularx}
+\geometry{margin=2.2cm}
+\graphicspath{{captures/}}
+\newcommand{\capture}[2]{%
+  \begin{figure}[H]\centering
+  \includegraphics[width=\linewidth,height=0.4\textheight,keepaspectratio]{#1}
+  \caption{#2}
+  \end{figure}}
+
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\small,breaklines=true,frame=single,columns=fullflexible,keepspaces=true,
+  literate={é}{{\'e}}1 {è}{{\`e}}1 {à}{{\`a}}1 {ç}{{\c c}}1 {É}{{\'E}}1 {ê}{{\^e}}1 {û}{{\^u}}1}
+
+\begin{document}
+
+\section{Fusion des scores et explication par LLM}
+
+\subsection{Objectif}
+Cette partie combine le score du message et celui de l'URL en un niveau de risque global, puis explique ce résultat et donne des conseils à l'utilisateur. Elle compare aussi deux prompts.
+
+\subsection{Architecture et échange des données}
+Le traitement suit quatre étapes :
+\begin{enumerate}
+  \item le module e-mail analyse le message et le module URL analyse les liens ;
+  \item le module de fusion combine les scores disponibles ;
+  \item le module d'explication transmet le résultat au LLM ;
+  \item l'application Streamlit affiche le niveau de risque, les explications et les conseils.
+\end{enumerate}
+Les modules communiquent par deux structures communes au groupe. \texttt{ModalityResult} décrit la sortie d'un modèle : score, seuil, nom du modèle, indices et un champ \texttt{is\_stub} qui signale un faux résultat. \texttt{GlobalResult} décrit la sortie de la fusion : score global, niveau et liste des indices. Ce format commun permet de développer chaque partie séparément et de tester la fusion avec des résultats URL simulés tant que le modèle réel n'est pas intégré.
+
+\subsection{Règle de fusion}
+Les scores sont compris entre 0 et 1. Soit $e$ le score de l'e-mail et $u$ le plus élevé des scores des URL.
+\[
+s =
+\begin{cases}
+e & \text{si } u \le e \text{ ou en l'absence d'URL,}\\
+(e+u)/2 & \text{si } u > e,\\
+u & \text{en l'absence de message.}
+\end{cases}
+\]
+Le risque est \emph{faible} si $s<0{,}4$, \emph{moyen} si $0{,}4 \le s < 0{,}7$ et \emph{élevé} si $s \ge 0{,}7$. Les faux scores des modèles non branchés sont ignorés. Le modèle URL étant provisoire, une URL seule ne peut pas dépasser le niveau moyen. Ces seuils sont provisoires et n'ont pas été calibrés sur un jeu de validation.
+
+\paragraph{Justification des choix.}
+\begin{itemize}
+  \item \textbf{Une URL peu suspecte ne baisse pas le score de l'e-mail.} Un message peut être frauduleux sans que son lien soit détecté.
+  \item \textbf{Une URL plus suspecte augmente le score.} La moyenne tient compte du signal sans le laisser décider seul.
+  \item \textbf{Plusieurs liens :} seul le score le plus élevé est retenu, car un seul lien malveillant suffit à rendre un message dangereux.
+  \item \textbf{Aucun modèle disponible :} une erreur est signalée au lieu d'inventer un score.
+\end{itemize}
+Cette règle a une contrepartie : en ne laissant pas l'URL baisser le score, elle conserve aussi les faux positifs du modèle e-mail.
+
+\subsection{Comparaison avant et après}
+Les scores de ces quatre scénarios sont \textbf{simulés}. L'ancienne règle était une moyenne simple : un e-mail très suspect accompagné d'une URL peu suspecte descendait au niveau moyen (cas B).
+
+\capture{01_fusion_avant.png}{Ancienne règle de fusion.}
+\capture{02_fusion_apres.PNG}{Nouvelle règle de fusion.}
+
+\begin{table}[H]\centering
+\begin{tabular}{llccll}
+\toprule
+Cas & Situation & $e$ & $u$ & Avant & Après \\
+\midrule
+A & Les deux suspects & 0,95 & 0,85 & 0,900 élevé & 0,950 élevé \\
+B & E-mail suspect seul & 0,95 & 0,10 & 0,525 moyen & 0,950 élevé \\
+C & URL suspecte seule & 0,05 & 0,85 & 0,450 moyen & 0,450 moyen \\
+D & URL sans message & -- & 0,85 & 0,850 élevé & 0,850 moyen \\
+\bottomrule
+\end{tabular}
+\caption{Effet de la nouvelle règle sur les scénarios simulés.}
+\end{table}
+Le changement principal concerne le cas B, qui passe de moyen à élevé. Dans le cas D, le score reste identique mais le niveau est limité à moyen, faute de modèle URL validé. Le cas C reste moyen : les deux modèles sont en désaccord et une vérification est conseillée. Ces scénarios montrent le comportement de la règle, mais ne mesurent pas sa précision.
+
+\subsection{Tests}
+Les neuf tests du projet réussissent, dont quatre ajoutés pour la fusion. Un test existant a été adapté à la nouvelle règle (résultat attendu : 0,8 au lieu de 0,6).
+
+Les quatre nouveaux tests vérifient les points suivants :
+\begin{itemize}
+  \item une URL peu suspecte ne fait pas baisser un risque élevé ;
+  \item une URL seule est limitée au niveau moyen ;
+  \item un faux score est ignoré ;
+  \item une erreur est levée lorsqu'il n'existe que des faux scores.
+\end{itemize}
+
+\capture{03_tests_fusion.PNG}{Résultat des tests.}
+
+\subsection{Explication par LLM}
+Le modèle \texttt{llama3.2} est exécuté localement avec Ollama. Il reçoit le résultat de la fusion et les indices repérés, et non le message complet. Si Ollama n'est pas joignable, un message de secours est affiché.
+
+Une exécution locale a été choisie pour ne pas dépendre d'une clé d'API et pour que les données restent sur la machine. La température est fixée à 0 afin de limiter les variations entre deux réponses. Ne pas transmettre le message complet réduit aussi le risque d'injection de prompt, c'est-à-dire d'instructions cachées dans un e-mail pour manipuler le LLM. En contrepartie, le LLM ne peut commenter que les indices détectés.
+
+\subsection{Comparaison de deux prompts}
+Le prompt A demande simplement d'expliquer le résultat et de donner des conseils. Le prompt B demande uniquement trois conseils encadrés ; le verdict et la liste des signes sont écrits par le code. Cette version a été retenue après un premier essai où le LLM avait refusé de répondre dans un cas et contredit une consigne dans un autre.
+
+\paragraph{Prompt A (simple).}
+\begin{lstlisting}
+Explique en français ce résultat d'analyse de phishing et donne des conseils.
+Niveau de risque : {level}
+Score : {score}
+Indices : {indices}
+\end{lstlisting}
+
+\paragraph{Prompt B (encadré).}
+\begin{lstlisting}
+Signes repérés dans un message analysé par un outil anti-phishing : {indices}
+Donnez exactement 3 conseils de prudence à la personne qui l'a reçu.
+Écrivez en français simple, en vouvoyant, avec un tiret par conseil, sans introduction.
+Ne dites jamais que le message ou un lien est sûr. N'inventez aucun autre signe.
+\end{lstlisting}
+
+\paragraph{Protocole.} Les deux versions ont été soumises aux mêmes trois cas : un risque élevé avec trois indices, un risque moyen avec la seule présence d'un lien et un risque faible sans indice.
+
+\begin{table}[H]\centering
+\begin{tabularx}{\linewidth}{lXX}
+\toprule
+Critère & Prompt A & Prompt B et code \\
+\midrule
+Longueur et format & Long et variable & Court et régulier \\
+Indices & Indices inventés (risque faible) & Liste fournie par le code \\
+Verdict & Parfois confus & Fixé par le code \\
+Conseils & Détaillés mais répétitifs & Courts, avec des imprécisions \\
+\bottomrule
+\end{tabularx}
+\caption{Évaluation qualitative sur trois cas.}
+\end{table}
+
+\paragraph{Analyse.} Le prompt A laisse une grande liberté au modèle : il ajoute des détails absents des indices et, sur le cas à risque faible, présente comme indices des éléments qu'il a imaginés. La version retenue limite le rôle du LLM à la rédaction des conseils. Les éléments importants pour la décision, le verdict et les signes, ne dépendent donc plus de sa réponse. L'amélioration vient à la fois du prompt et du code ; la comparaison ne mesure pas l'effet du prompt seul.
+
+\capture{04a_prompt_A.PNG}{Réponse au prompt A (cas à risque élevé).}
+\capture{04b_prompt_B.PNG}{Réponse avec le prompt B (même cas).}
+
+\subsection{Résultats dans l'application}
+Deux messages en anglais, sans URL, ont été testés avec le modèle e-mail \texttt{distilbert\_v2}. Le message de phishing obtient un risque élevé (100\,\%) et le message légitime un risque faible (0\,\%). Ces valeurs sont des scores arrondis du modèle, et non des certitudes.
+
+\capture{05a_app_phishing.PNG}{Message de phishing : niveau de risque.}
+\capture{05b_app_phishing.PNG}{Message de phishing : explication et conseils.}
+\capture{06a_app_legitime.PNG}{Message légitime : niveau de risque.}
+\capture{06b_app_legitime.PNG}{Message légitime : explication et conseils.}
+
+Dans le premier essai, les signes affichés correspondent aux expressions présentes dans le message (\emph{urgent}, \emph{password}, \emph{Verify your account}, \emph{suspended}). Dans le second, aucun signe n'est repéré et l'application l'indique clairement, sans présenter le message comme sûr. Ces essais confirment que la fusion et l'explication sont bien reliées à l'interface.
+
+\subsection{Difficultés rencontrées}
+\begin{itemize}
+  \item \textbf{Modèle URL indisponible au début :} des résultats simulés ont permis de développer la fusion.
+  \item \textbf{Réponses instables du LLM :} refus et consigne non respectée lors du premier essai, corrigés en réduisant son rôle.
+\end{itemize}
+
+\subsection{Limites et perspectives}
+\begin{itemize}
+  \item La comparaison des prompts et les essais de l'application portent sur très peu d'exemples.
+  \item Le LLM fait encore des erreurs, par exemple \og destinataire \fg{} au lieu d'\og expéditeur \fg{}.
+  \item Les essais dans l'application ont été faits en anglais ; le français reste à évaluer.
+  \item Le modèle URL actuel est expérimental : son auteur signale de nombreux faux positifs et déconseille de l'utiliser dans la fusion. La règle devra être revue avec un modèle validé.
+  \item L'application doit encore gérer le cas où l'analyse URL est désactivée, sans bloquer l'analyse du message.
+\end{itemize}
+
+\end{document}
